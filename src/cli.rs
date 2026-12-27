@@ -73,9 +73,7 @@ pub enum Commands {
     #[command(hide = true)]
     HookEnv { path: Option<String> },
     /// Generate shell completions
-    Completions {
-        shell: ShellKind,
-    },
+    Completions { shell: ShellKind },
 }
 
 #[derive(Parser, Debug)]
@@ -131,7 +129,9 @@ pub enum ProfileCmd {
         copy_settings: bool,
     },
     List,
-    Show { name: String },
+    Show {
+        name: String,
+    },
     Delete {
         name: String,
         #[arg(long)]

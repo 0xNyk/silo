@@ -5,6 +5,8 @@ pub enum KeychainClass {
     #[default]
     Unknown,
     Shared,
+    // Only constructed by the macOS inspector; still matched on every platform.
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     Isolated,
 }
 
