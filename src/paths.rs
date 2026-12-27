@@ -78,8 +78,7 @@ pub fn expand_user(path: &str) -> PathBuf {
 }
 
 pub fn ensure_dir(path: &Path, mode_private: bool) -> Result<()> {
-    std::fs::create_dir_all(path)
-        .with_context(|| format!("create dir {}", path.display()))?;
+    std::fs::create_dir_all(path).with_context(|| format!("create dir {}", path.display()))?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;

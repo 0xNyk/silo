@@ -40,7 +40,10 @@ pub fn cmd_status() -> Result<()> {
     } else {
         0
     };
-    println!("profiles: {n}  (unlimited named silos; soft bulk-create cap {})", crate::config::MAX_BULK_CREATE);
+    println!(
+        "profiles: {n}  (unlimited named silos; soft bulk-create cap {})",
+        crate::config::MAX_BULK_CREATE
+    );
     Ok(())
 }
 
@@ -71,7 +74,10 @@ pub fn cmd_doctor(args: DoctorArgs) -> Result<i32> {
 
     let cfg_path = paths::config_path()?;
     let cfg = if cfg_path.is_file() {
-        println!("[ OK ] config.toml                   {}", cfg_path.display());
+        println!(
+            "[ OK ] config.toml                   {}",
+            cfg_path.display()
+        );
         config::load()?
     } else {
         println!("[WARN] config.toml                   missing - run `silo init`");
@@ -150,7 +156,10 @@ pub fn cmd_doctor(args: DoctorArgs) -> Result<i32> {
     if args.keychain || cfg!(target_os = "macos") {
         println!("\nKeychain");
         let report = keychain::inspect();
-        println!("[ -- ] class                         {}", report.class.as_str());
+        println!(
+            "[ -- ] class                         {}",
+            report.class.as_str()
+        );
         if report.services.is_empty() {
             println!("[ -- ] services                      (none listed)");
         } else {
@@ -244,7 +253,10 @@ fn fix_private_dir(path: &Path) -> Result<()> {
     {
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
-        println!("[fix] perms                          {} -> 700", path.display());
+        println!(
+            "[fix] perms                          {} -> 700",
+            path.display()
+        );
     }
     let _ = path;
     Ok(())

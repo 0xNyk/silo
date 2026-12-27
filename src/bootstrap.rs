@@ -73,5 +73,3 @@ pub fn cmd_bootstrap(args: BootstrapArgs) -> Result<()> {
     println!("bootstrap complete - finish any pending `silo auth login` steps above.");
     Ok(())
 }
-
-

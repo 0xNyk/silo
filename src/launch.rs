@@ -1,9 +1,9 @@
 use crate::cli::{AuthCmd, RunArgs, UseArgs};
 use crate::keychain;
 use crate::profile::{self, AuthModeMeta};
-use anyhow::{Context, Result};
 #[cfg(not(unix))]
 use anyhow::bail;
+use anyhow::{Context, Result};
 use std::collections::HashSet;
 use std::env;
 use std::process::{Command, Stdio};
@@ -32,7 +32,7 @@ pub fn cmd_run(args: RunArgs) -> Result<()> {
     #[cfg(unix)]
     {
         let err = cmd.exec();
-        return Err(err).with_context(|| format!("exec {}", claude.display()));
+        Err(err).with_context(|| format!("exec {}", claude.display()))
     }
     #[cfg(not(unix))]
     {
@@ -104,7 +104,7 @@ pub fn cmd_auth(action: AuthCmd) -> Result<()> {
             #[cfg(unix)]
             {
                 let err = cmd.exec();
-                return Err(err).context("exec claude");
+                Err(err).context("exec claude")
             }
             #[cfg(not(unix))]
             {
@@ -129,8 +129,7 @@ pub fn cmd_hook() -> Result<()> {
 /// `silo` run on `cd`.
 pub fn render_hook() -> Result<String> {
     let exe = env::current_exe().context("resolve path of the silo binary")?;
-    let exe = std::fs::canonicalize(&exe)
-        .with_context(|| format!("resolve {}", exe.display()))?;
+    let exe = std::fs::canonicalize(&exe).with_context(|| format!("resolve {}", exe.display()))?;
     let exe = exe
         .to_str()
         .context("silo binary path is not UTF-8; cannot embed it in the hook")?;
@@ -191,11 +190,7 @@ if [ -n "${BASH_VERSION:-}" ]; then
 fi
 "#;
 
-fn apply_clean_env(
-    cmd: &mut Command,
-    config_dir: &std::path::Path,
-    meta: &profile::ProfileMeta,
-) {
+fn apply_clean_env(cmd: &mut Command, config_dir: &std::path::Path, meta: &profile::ProfileMeta) {
     for key in collect_env_keys_to_unset() {
         cmd.env_remove(key);
     }

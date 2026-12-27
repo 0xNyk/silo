@@ -46,9 +46,8 @@ pub fn load() -> Result<Config> {
     if !path.exists() {
         return Ok(Config::default());
     }
-    let raw = std::fs::read_to_string(&path)
-        .with_context(|| format!("read {}", path.display()))?;
-    Ok(toml::from_str(&raw).context("parse config.toml")?)
+    let raw = std::fs::read_to_string(&path).with_context(|| format!("read {}", path.display()))?;
+    toml::from_str(&raw).context("parse config.toml")
 }
 
 pub fn save(cfg: &Config) -> Result<()> {
@@ -104,11 +103,17 @@ pub fn cmd_init(args: InitArgs) -> Result<()> {
             bail!("--count must be >= 1");
         }
         if count > MAX_BULK_CREATE {
-            bail!("--count {count} exceeds soft limit {MAX_BULK_CREATE} (raise only if intentional)");
+            bail!(
+                "--count {count} exceeds soft limit {MAX_BULK_CREATE} (raise only if intentional)"
+            );
         }
         let width = count.to_string().len().max(2);
         for i in 1..=count {
-            to_create.push(format!("{prefix}{i:0width$}", prefix = args.prefix, width = width));
+            to_create.push(format!(
+                "{prefix}{i:0width$}",
+                prefix = args.prefix,
+                width = width
+            ));
         }
     }
 
@@ -151,7 +156,11 @@ pub fn cmd_init(args: InitArgs) -> Result<()> {
     } else {
         let total = count_profiles()?;
         println!();
-        println!("profiles ready: {} total under {}", total, paths::profiles_dir()?.display());
+        println!(
+            "profiles ready: {} total under {}",
+            total,
+            paths::profiles_dir()?.display()
+        );
         println!("login each: silo auth login <name>");
     }
     Ok(())

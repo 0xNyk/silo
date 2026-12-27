@@ -29,8 +29,7 @@ pub fn cmd_install(names: &[String]) -> Result<()> {
         let body = format!(
             "#!/usr/bin/env bash\n{MARKER}\n# silo profile: {name}\nexec \"{silo_path}\" run {name} -- \"$@\"\n"
         );
-        let mut f = fs::File::create(&path)
-            .with_context(|| format!("write {}", path.display()))?;
+        let mut f = fs::File::create(&path).with_context(|| format!("write {}", path.display()))?;
         f.write_all(body.as_bytes())?;
         #[cfg(unix)]
         {

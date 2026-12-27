@@ -156,16 +156,10 @@ fn list_profiles() -> Result<()> {
         println!("(no profiles)");
         return Ok(());
     }
-    println!(
-        "{:<16} {:<12} {:<10} {}",
-        "NAME", "AUTH", "CREDS", "CONFIG_DIR"
-    );
+    println!("{:<16} {:<12} {:<10} CONFIG_DIR", "NAME", "AUTH", "CREDS",);
     for name in names {
         let meta = load_meta(&name).ok();
-        let mode = meta
-            .as_ref()
-            .map(|m| m.auth_mode.as_str())
-            .unwrap_or("?");
+        let mode = meta.as_ref().map(|m| m.auth_mode.as_str()).unwrap_or("?");
         let creds = if has_credentials(&paths::profile_dir(&name)?) {
             "yes"
         } else {
